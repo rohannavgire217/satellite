@@ -10,11 +10,11 @@ import ExplainabilityPanel from './components/ExplainabilityPanel';
 
 // Fallback data if backend is not reachable
 const FALLBACK_EVENTS = [{
-  id: "evt_001",
-  name: "Assam Floods 2024",
+  id: "evt_assam_flood_2026",
+  name: "Assam Floods 2026",
   type: "flood",
   severity: "critical",
-  date_detected: "2024-07-15",
+  date_detected: "2026-07-20",
   status: "active",
   center: [26.2, 91.7],
   description: "Severe flooding across multiple districts in Assam due to heavy monsoon rainfall and Brahmaputra river overflow."
@@ -82,9 +82,9 @@ const FALLBACK_PRIORITY_ZONES = [
 ];
 
 const FALLBACK_TIMELINE = [
-    { "date": "2024-05-28", "label": "Cyclone Remal Impact", "affected_districts": 4, "affected_population": 50000, "severity": "moderate" },
-    { "date": "2024-06-02", "label": "First Wave Peak", "affected_districts": 13, "affected_population": 535000, "severity": "high" },
-    { "date": "2024-06-20", "label": "Second Wave (Inundation)", "affected_districts": 22, "affected_population": 1200000, "severity": "critical" }
+    { "date": "2026-07-19", "label": "Heavy Monsoon Onset", "affected_districts": 4, "affected_population": 50000, "severity": "moderate" },
+    { "date": "2026-07-25", "label": "First Wave Peak", "affected_districts": 13, "affected_population": 535000, "severity": "high" },
+    { "date": "2026-08-10", "label": "Second Wave (Inundation)", "affected_districts": 22, "affected_population": 1200000, "severity": "critical" }
 ];
 
 function App() {

@@ -3,14 +3,14 @@ from datetime import datetime, timedelta
 # Events
 EVENTS = [
     {
-        "id": "evt_assam_flood_2024",
-        "name": "Assam Floods 2024",
+        "id": "evt_assam_flood_2026",
+        "name": "Assam Floods 2026",
         "type": "flood",
         "severity": "critical",
         "date_detected": (datetime.now() - timedelta(days=5)).isoformat(),
         "status": "active",
         "center": [26.1, 91.7],
-        "description": "Severe flooding across multiple districts in Assam due to heavy monsoon rains. Brahmaputra river flowing above danger levels."
+        "description": "Severe flooding across multiple districts in Assam due to heavy monsoon rains. Brahmaputra and tributaries flowing above danger levels."
     }
 ]
 
@@ -161,34 +161,27 @@ IMAGERY = {
     "source": "Sentinel-2"
 }
 
-# Timeline Data for Assam Floods 2024
+# Timeline Data for Assam Floods 2026
 TIMELINE_DATA = [
     {
-        "date": "2024-05-28",
-        "label": "Cyclone Remal Impact",
+        "date": "2026-07-19",
+        "label": "Heavy Monsoon Onset",
         "affected_districts": 4,
         "affected_population": 50000,
         "severity": "moderate"
     },
     {
-        "date": "2024-06-02",
+        "date": "2026-07-25",
         "label": "First Wave Peak",
         "affected_districts": 13,
         "affected_population": 535000,
         "severity": "high"
     },
     {
-        "date": "2024-06-20",
+        "date": "2026-08-10",
         "label": "Second Wave (Inundation)",
         "affected_districts": 22,
         "affected_population": 1200000,
-        "severity": "critical"
-    },
-    {
-        "date": "2024-07-03",
-        "label": "Third Wave (Brahmaputra Breach)",
-        "affected_districts": 29,
-        "affected_population": 2100000,
         "severity": "critical"
     }
 ]
