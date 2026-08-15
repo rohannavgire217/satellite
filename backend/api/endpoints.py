@@ -1,5 +1,5 @@
 from fastapi import APIRouter, HTTPException
-from mock_data import EVENTS, FLOOD_EXTENT, IMPACT_STATS, PRIORITY_ZONES, IMAGERY
+from mock_data import EVENTS, FLOOD_EXTENT, IMPACT_STATS, PRIORITY_ZONES, IMAGERY, TIMELINE_DATA
 
 router = APIRouter()
 
@@ -37,3 +37,9 @@ def get_priority_zones(event_id: str):
     if event_id != "evt_assam_flood_2024":
         raise HTTPException(status_code=404, detail="Priority zones not found for this event")
     return PRIORITY_ZONES
+
+@router.get("/events/{event_id}/timeline")
+def get_timeline(event_id: str):
+    if event_id != "evt_assam_flood_2024":
+        raise HTTPException(status_code=404, detail="Timeline not found for this event")
+    return TIMELINE_DATA

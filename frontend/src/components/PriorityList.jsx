@@ -55,8 +55,9 @@ export default function PriorityList({ zones, onSelectZone }) {
                   </span>
                   <span style={{ fontWeight: 600, fontSize: '0.9rem' }}>{zone.name}</span>
                 </div>
-                <div style={{ fontSize: '0.8rem', fontFamily: 'JetBrains Mono, monospace', color: scoreColor, fontWeight: 'bold' }}>
-                  {zone.risk_score}/100
+                <div style={{ fontSize: '0.8rem', fontFamily: 'JetBrains Mono, monospace', color: scoreColor, fontWeight: 'bold', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                  <span>{zone.risk_score}/100</span>
+                  <span style={{color: '#94a3b8', fontSize: '0.7rem'}}>({zone.confidence_score}% Conf)</span>
                 </div>
               </div>
               

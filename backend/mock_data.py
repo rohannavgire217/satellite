@@ -83,63 +83,73 @@ IMPACT_STATS = {
 PRIORITY_ZONES = [
     {
         "id": "pz_001",
-        "name": "Barpeta Lowlands",
-        "risk_score": 95,
-        "lat": 26.3,
-        "lng": 91.0,
-        "population_at_risk": 45000,
-        "recommended_action": "Evacuate immediately. Dispatch rescue boats.",
-        "status": "critical"
+        "name": "Zone A: Cachar (Silchar)",
+        "risk_score": 98,
+        "lat": 24.83,
+        "lng": 92.77,
+        "population_at_risk": 150000,
+        "recommended_action": "Evacuate immediately. Dispatch NDRF boats.",
+        "status": "critical",
+        "confidence_score": 94,
+        "context_factors": ["Record rainfall from Cyclone Remal", "Barak River breached embankments", "Low elevation terrain"],
+        "consequences": ["Silchar town severely inundated", "Major highways cut off", "Power outages in 45% of district"],
+        "evolution_trend": "Expanding rapidly"
     },
     {
         "id": "pz_002",
-        "name": "Morigaon River Banks",
-        "risk_score": 88,
-        "lat": 26.4,
-        "lng": 92.2,
-        "population_at_risk": 32000,
+        "name": "Zone B: Karimganj Border",
+        "risk_score": 92,
+        "lat": 24.86,
+        "lng": 92.35,
+        "population_at_risk": 85000,
         "recommended_action": "Distribute relief materials and establish medical camps.",
-        "status": "high"
+        "status": "critical",
+        "confidence_score": 89,
+        "context_factors": ["Upstream flooding from neighboring hills", "Soil saturation at 98%"],
+        "consequences": ["Widespread crop destruction", "12 villages isolated", "Risk of waterborne diseases"],
+        "evolution_trend": "Expanding"
     },
     {
         "id": "pz_003",
-        "name": "Dhubri Border Villages",
-        "risk_score": 92,
-        "lat": 26.0,
-        "lng": 90.0,
-        "population_at_risk": 55000,
-        "recommended_action": "Emergency food supply drop required.",
-        "status": "critical"
+        "name": "Zone C: Kaziranga National Park",
+        "risk_score": 85,
+        "lat": 26.58,
+        "lng": 93.17,
+        "population_at_risk": 0,
+        "recommended_action": "Deploy wildlife rescue teams. Restrict highway traffic.",
+        "status": "high",
+        "confidence_score": 91,
+        "context_factors": ["Brahmaputra flowing above danger mark", "Forest cover waterlogged"],
+        "consequences": ["High threat to rhino population", "Animal migration to highways", "Anti-poaching camps submerged"],
+        "evolution_trend": "Stable but critical"
     },
     {
         "id": "pz_004",
-        "name": "Nagaon Plains",
+        "name": "Zone D: Nagaon Plains",
         "risk_score": 75,
-        "lat": 26.3,
-        "lng": 92.6,
-        "population_at_risk": 20000,
-        "recommended_action": "Monitor water levels closely.",
-        "status": "moderate"
+        "lat": 26.35,
+        "lng": 92.68,
+        "population_at_risk": 60000,
+        "recommended_action": "Monitor Kopili river levels. Prepare relief camps.",
+        "status": "moderate",
+        "confidence_score": 82,
+        "context_factors": ["Kopili River rising", "Continuous moderate rainfall"],
+        "consequences": ["Agricultural land partially flooded", "Minor road blockages"],
+        "evolution_trend": "Receding slowly"
     },
     {
         "id": "pz_005",
-        "name": "Cachar Valley",
-        "risk_score": 85,
-        "lat": 24.8,
-        "lng": 92.8,
-        "population_at_risk": 28000,
-        "recommended_action": "Relocate population to higher grounds.",
-        "status": "high"
-    },
-    {
-        "id": "pz_006",
-        "name": "Kamrup Rural",
-        "risk_score": 90,
-        "lat": 26.1,
-        "lng": 91.4,
-        "population_at_risk": 40000,
-        "recommended_action": "Deploy additional SDRF teams.",
-        "status": "critical"
+        "name": "Zone E: Dhubri Lowlands",
+        "risk_score": 88,
+        "lat": 26.02,
+        "lng": 89.98,
+        "population_at_risk": 110000,
+        "recommended_action": "Emergency food supply drop required.",
+        "status": "high",
+        "confidence_score": 86,
+        "context_factors": ["Downstream accumulation of floodwaters", "Poor drainage infrastructure"],
+        "consequences": ["Extensive riverbank erosion", "Thousands displaced to higher ground"],
+        "evolution_trend": "Expanding"
     }
 ]
 
@@ -150,3 +160,36 @@ IMAGERY = {
     "resolution_meters": 10.0,
     "source": "Sentinel-2"
 }
+
+# Timeline Data for Assam Floods 2024
+TIMELINE_DATA = [
+    {
+        "date": "2024-05-28",
+        "label": "Cyclone Remal Impact",
+        "affected_districts": 4,
+        "affected_population": 50000,
+        "severity": "moderate"
+    },
+    {
+        "date": "2024-06-02",
+        "label": "First Wave Peak",
+        "affected_districts": 13,
+        "affected_population": 535000,
+        "severity": "high"
+    },
+    {
+        "date": "2024-06-20",
+        "label": "Second Wave (Inundation)",
+        "affected_districts": 22,
+        "affected_population": 1200000,
+        "severity": "critical"
+    },
+    {
+        "date": "2024-07-03",
+        "label": "Third Wave (Brahmaputra Breach)",
+        "affected_districts": 29,
+        "affected_population": 2100000,
+        "severity": "critical"
+    }
+]
+

@@ -5,6 +5,8 @@ import PriorityList from './components/PriorityList';
 import MapViewer from './components/MapViewer';
 import ImpactAnalysis from './components/ImpactAnalysis';
 import LoadingScreen from './components/LoadingScreen';
+import TemporalSlider from './components/TemporalSlider';
+import ExplainabilityPanel from './components/ExplainabilityPanel';
 
 // Fallback data if backend is not reachable
 const FALLBACK_EVENTS = [{
@@ -74,12 +76,15 @@ const FALLBACK_FLOOD_EXTENT = {
 };
 
 const FALLBACK_PRIORITY_ZONES = [
-  { id: "pz_001", name: "Nagaon Town Center", risk_score: 95, lat: 26.35, lng: 92.68, population_at_risk: 185000, recommended_action: "Immediate evacuation", status: "critical" },
-  { id: "pz_002", name: "Morigaon River Banks", risk_score: 91, lat: 26.25, lng: 92.34, population_at_risk: 120000, recommended_action: "Deploy rescue teams", status: "critical" },
-  { id: "pz_003", name: "Barpeta Road Corridor", risk_score: 82, lat: 26.32, lng: 91.0, population_at_risk: 95000, recommended_action: "Establish relief camps", status: "high" },
-  { id: "pz_004", name: "Dhubri Riverside", risk_score: 78, lat: 26.02, lng: 89.97, population_at_risk: 78000, recommended_action: "Pre-position supplies", status: "high" },
-  { id: "pz_005", name: "Cachar Lowlands", risk_score: 65, lat: 24.82, lng: 92.78, population_at_risk: 45000, recommended_action: "Monitor water levels", status: "warning" },
-  { id: "pz_006", name: "Kamrup Rural", risk_score: 58, lat: 26.15, lng: 91.58, population_at_risk: 62000, recommended_action: "Alert local authorities", status: "warning" }
+  {
+    "id": "pz_001", "name": "Zone A: Cachar (Silchar)", "risk_score": 98, "lat": 24.83, "lng": 92.77, "population_at_risk": 150000, "recommended_action": "Evacuate immediately", "status": "critical", "confidence_score": 94, "context_factors": ["Record rainfall from Cyclone Remal", "Barak River breached embankments"], "consequences": ["Silchar town severely inundated"], "evolution_trend": "Expanding rapidly"
+  }
+];
+
+const FALLBACK_TIMELINE = [
+    { "date": "2024-05-28", "label": "Cyclone Remal Impact", "affected_districts": 4, "affected_population": 50000, "severity": "moderate" },
+    { "date": "2024-06-02", "label": "First Wave Peak", "affected_districts": 13, "affected_population": 535000, "severity": "high" },
+    { "date": "2024-06-20", "label": "Second Wave (Inundation)", "affected_districts": 22, "affected_population": 1200000, "severity": "critical" }
 ];
 
 function App() {
@@ -89,7 +94,10 @@ function App() {
   const [impactData, setImpactData] = useState(null);
   const [floodExtent, setFloodExtent] = useState(null);
   const [priorityZones, setPriorityZones] = useState([]);
+  const [timelineData, setTimelineData] = useState([]);
+  const [timeIndex, setTimeIndex] = useState(0);
   const [mapCenter, setMapCenter] = useState([26.2, 91.7]);
+  const [selectedZoneForPanel, setSelectedZoneForPanel] = useState(null);
 
   useEffect(() => {
     // Simulate initial data loading and attempt to fetch from backend
@@ -105,15 +113,21 @@ function App() {
           setMapCenter(event.center);
 
           // Fetch event-specific data in parallel
-          const [impactRes, floodRes, zonesRes] = await Promise.all([
+          const [impactRes, floodRes, zonesRes, timelineRes] = await Promise.all([
             fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:8000'}/api/events/${event.id}/impact`),
             fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:8000'}/api/events/${event.id}/flood-extent`),
             fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:8000'}/api/events/${event.id}/priority-zones`),
+            fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:8000'}/api/events/${event.id}/timeline`),
           ]);
 
           if (impactRes.ok) setImpactData(await impactRes.json());
           if (floodRes.ok) setFloodExtent(await floodRes.json());
           if (zonesRes.ok) setPriorityZones(await zonesRes.json());
+          if (timelineRes.ok) {
+            const tl = await timelineRes.json();
+            setTimelineData(tl);
+            setTimeIndex(tl.length - 1);
+          }
         }
       } catch (error) {
         console.warn('Using fallback data:', error.message);
@@ -122,6 +136,8 @@ function App() {
         setImpactData(FALLBACK_IMPACT);
         setFloodExtent(FALLBACK_FLOOD_EXTENT);
         setPriorityZones(FALLBACK_PRIORITY_ZONES);
+        setTimelineData(FALLBACK_TIMELINE);
+        setTimeIndex(FALLBACK_TIMELINE.length - 1);
       } finally {
         setTimeout(() => setLoading(false), 2000);
       }
@@ -138,6 +154,7 @@ function App() {
 
   const handleSelectZone = (zone) => {
     setMapCenter([zone.lat, zone.lng]);
+    setSelectedZoneForPanel(zone);
   };
 
   if (loading) {
@@ -161,11 +178,20 @@ function App() {
           />
         </div>
         
-        <div className="center-map animate-slide-up" style={{ animationDelay: '0.2s' }}>
+        <div className="center-map animate-slide-up" style={{ animationDelay: '0.2s', position: 'relative' }}>
           <MapViewer 
             center={mapCenter} 
             floodExtent={floodExtent} 
             priorityZones={priorityZones} 
+          />
+          <TemporalSlider 
+            timelineData={timelineData} 
+            currentIndex={timeIndex} 
+            onChange={setTimeIndex} 
+          />
+          <ExplainabilityPanel 
+            zone={selectedZoneForPanel} 
+            onClose={() => setSelectedZoneForPanel(null)} 
           />
         </div>
         
