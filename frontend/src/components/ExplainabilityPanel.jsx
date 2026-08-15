@@ -1,8 +1,16 @@
-import React from 'react';
+import React, { useState } from 'react';
 import './ExplainabilityPanel.css';
 
 function ExplainabilityPanel({ zone, onClose }) {
+  const [reportPhase, setReportPhase] = useState('idle'); // idle, generating, sent
+
   if (!zone) return null;
+
+  const handleExport = () => {
+    setReportPhase('generating');
+    setTimeout(() => setReportPhase('sent'), 2500);
+    setTimeout(() => setReportPhase('idle'), 5500);
+  };
 
   return (
     <div className="explainability-panel">
@@ -55,6 +63,25 @@ function ExplainabilityPanel({ zone, onClose }) {
           <h4>Recommended Action</h4>
           <p>{zone.recommended_action}</p>
         </div>
+
+        <button
+          className={`export-btn ${reportPhase}`}
+          onClick={handleExport}
+          disabled={reportPhase !== 'idle'}
+        >
+          {reportPhase === 'idle' && (
+            <><span className="export-icon">📄</span> Export Intelligence Dossier</>
+          )}
+          {reportPhase === 'generating' && (
+            <div className="export-progress">
+              <div className="export-spinner"></div>
+              Compiling Dossier...
+            </div>
+          )}
+          {reportPhase === 'sent' && (
+            <><span className="export-icon">✅</span> Dossier Dispatched to NDRF</>
+          )}
+        </button>
       </div>
     </div>
   );

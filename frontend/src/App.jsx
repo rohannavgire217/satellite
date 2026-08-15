@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import Header from './components/Header';
 import EventList from './components/EventList';
 import PriorityList from './components/PriorityList';
@@ -7,6 +7,8 @@ import ImpactAnalysis from './components/ImpactAnalysis';
 import LoadingScreen from './components/LoadingScreen';
 import TemporalSlider from './components/TemporalSlider';
 import ExplainabilityPanel from './components/ExplainabilityPanel';
+import LiveFeed from './components/LiveFeed';
+import RadarSweep from './components/RadarSweep';
 
 // Fallback data if backend is not reachable
 const FALLBACK_EVENTS = [{
@@ -98,6 +100,11 @@ function App() {
   const [timeIndex, setTimeIndex] = useState(0);
   const [mapCenter, setMapCenter] = useState([26.2, 91.7]);
   const [selectedZoneForPanel, setSelectedZoneForPanel] = useState(null);
+  const [scanComplete, setScanComplete] = useState(false);
+
+  const handleScanComplete = useCallback(() => {
+    setScanComplete(true);
+  }, []);
 
   useEffect(() => {
     // Simulate initial data loading and attempt to fetch from backend
@@ -181,14 +188,19 @@ function App() {
         <div className="center-map animate-slide-up" style={{ animationDelay: '0.2s', position: 'relative' }}>
           <MapViewer 
             center={mapCenter} 
-            floodExtent={floodExtent} 
-            priorityZones={priorityZones} 
+            floodExtent={scanComplete ? floodExtent : null} 
+            priorityZones={scanComplete ? priorityZones : []} 
           />
-          <TemporalSlider 
-            timelineData={timelineData} 
-            currentIndex={timeIndex} 
-            onChange={setTimeIndex} 
-          />
+          {!scanComplete && (
+            <RadarSweep onComplete={handleScanComplete} />
+          )}
+          {scanComplete && (
+            <TemporalSlider 
+              timelineData={timelineData} 
+              currentIndex={timeIndex} 
+              onChange={setTimeIndex} 
+            />
+          )}
           <ExplainabilityPanel 
             zone={selectedZoneForPanel} 
             onClose={() => setSelectedZoneForPanel(null)} 
@@ -196,7 +208,8 @@ function App() {
         </div>
         
         <div className="sidebar-right animate-slide-up" style={{ animationDelay: '0.3s' }}>
-          <ImpactAnalysis data={impactData} />
+          <ImpactAnalysis data={scanComplete ? impactData : null} />
+          <LiveFeed />
         </div>
       </div>
     </div>
