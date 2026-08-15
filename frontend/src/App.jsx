@@ -170,7 +170,17 @@ function App() {
 
   return (
     <div className="app-container">
-      <Header selectedEvent={selectedEvent} />
+      <Header 
+        selectedEvent={selectedEvent} 
+        onRefresh={() => window.location.reload()} 
+        onToggleFullscreen={() => {
+          if (!document.fullscreenElement) {
+            document.documentElement.requestFullscreen();
+          } else {
+            document.exitFullscreen();
+          }
+        }}
+      />
       
       <div className="main-content">
         <div className="sidebar-left animate-slide-up" style={{ animationDelay: '0.1s' }}>
