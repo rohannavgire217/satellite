@@ -60,6 +60,148 @@ root/
 - Frontend URL (Vercel) should load the dashboard UI.
 - Open the browser’s developer tools → *Network* tab and confirm that API calls are hitting the backend URL you configured.
 - Test the health endpoint: `https://<backend-domain>/health` should return `{"status":"ok"}`.
+## Authentication System
 
+### Overview
+The platform includes a complete authentication system with user registration, login, and Google OAuth integration.
+
+### Getting Started
+
+#### Sign Up
+1. Navigate to `/signup` on the frontend (e.g., `http://localhost:5175/signup`)
+2. Enter your full name, email, password, and organization (optional)
+3. Accept the Terms & Privacy Policy
+4. Click "Create Account"
+5. You'll be automatically logged in and redirected to the dashboard
+
+#### Login
+1. Navigate to `/login` (e.g., `http://localhost:5175/login`)
+2. Enter your email and password
+3. Click "Sign In"
+4. You'll be redirected to the dashboard
+
+#### Account Management
+- Click the user menu (top-right of the header) to access:
+  - User profile information
+  - Settings (future)
+  - Logout option
+
+### Authentication Features
+
+✅ **Implemented:**
+- User registration with email and password
+- Email/password login
+- JWT token-based authentication
+- Protected routes (dashboard requires login)
+- User session persistence
+- Logout functionality
+- Light/Dark theme toggle
+- User menu in header
+
+🔄 **Placeholder (Ready for Integration):**
+- Google OAuth login
+- Password recovery
+- Multi-factor authentication (MFA)
+
+### API Endpoints
+
+#### POST `/api/auth/signup`
+Register a new user account.
+
+**Request:**
+```json
+{
+  "full_name": "John Doe",
+  "email": "john@example.com",
+  "password": "SecurePassword123",
+  "organization": "NDRF"
+}
+```
+
+**Response:**
+```json
+{
+  "access_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
+  "token_type": "bearer",
+  "user": {
+    "id": "user_1",
+    "full_name": "John Doe",
+    "email": "john@example.com",
+    "organization": "NDRF"
+  }
+}
+```
+
+#### POST `/api/auth/login`
+Login with email and password.
+
+**Request:**
+```json
+{
+  "email": "john@example.com",
+  "password": "SecurePassword123"
+}
+```
+
+**Response:** Same as signup
+
+#### POST `/api/auth/google`
+Login with Google OAuth token.
+
+**Request:**
+```json
+{
+  "token": "google_oauth_token_here"
+}
+```
+
+**Response:** Same as signup
+
+### Testing the Authentication
+
+1. **Sign Up**
+   - Visit `/signup`
+   - Create a new account
+   - Should redirect to dashboard
+
+2. **Login**
+   - Visit `/login`
+   - Enter credentials
+   - Should redirect to dashboard
+
+3. **Logout**
+   - Click user menu (top-right)
+   - Click "Logout"
+   - Should redirect to login page
+
+4. **Protected Routes**
+   - Clear browser localStorage
+   - Try to navigate to `/`
+   - Should redirect to login page
+
+### Security Notes
+
+⚠️ **Development Mode**: The current implementation uses in-memory storage for demo purposes.
+
+**For Production:**
+1. Implement proper password hashing (bcrypt)
+2. Use a production database (PostgreSQL, MongoDB)
+3. Store JWT secret in environment variables
+4. Implement token refresh mechanism
+5. Add rate limiting for login attempts
+6. Enable HTTPS/TLS
+7. Implement Google OAuth verification
+8. Add password recovery flow
+9. Implement multi-factor authentication
+10. Add audit logging
+
+See [AUTHENTICATION.md](AUTHENTICATION.md) for detailed security recommendations.
+
+### Project Documentation
+
+- 📖 [AUTHENTICATION.md](AUTHENTICATION.md) - Detailed auth system documentation
+- 🎨 [UI_UX_QA_RULES.md](UI_UX_QA_RULES.md) - UI/UX design and QA testing guidelines
+- 💼 [BUSINESS_MODEL.md](BUSINESS_MODEL.md) - Business model and revenue strategy
+- 🔧 [TECH_STACK.md](TECH_STACK.md) - Technology stack and architecture
 ---
 *Feel free to open an issue in this repo if you encounter any deployment problems.*

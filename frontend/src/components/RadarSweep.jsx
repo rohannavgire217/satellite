@@ -14,19 +14,18 @@ function RadarSweep({ onComplete }) {
     if (phase !== 'scanning') return;
 
     const interval = setInterval(() => {
-      setProgress(prev => {
-        if (prev >= 100) {
-          clearInterval(interval);
-          setPhase('complete');
-          if (onComplete) onComplete();
-          return 100;
-        }
-        return prev + 2;
-      });
+      setProgress(prev => (prev >= 100 ? 100 : prev + 2));
     }, 50);
 
     return () => clearInterval(interval);
-  }, [phase, onComplete]);
+  }, [phase]);
+
+  useEffect(() => {
+    if (progress < 100 || phase !== 'scanning') return;
+
+    setPhase('complete');
+    if (onComplete) onComplete();
+  }, [progress, phase, onComplete]);
 
   if (phase === 'complete') return null;
 
